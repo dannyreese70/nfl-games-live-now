@@ -40,7 +40,7 @@ a { color: var(--gold); }
 .main-nav a { color: var(--text); text-decoration: none; padding: 8px 10px; border-radius: 8px; font-weight: 600; }
 .main-nav a:hover, .main-nav a:focus-visible { background: var(--panel-2); color: var(--gold); }
 .nav-toggle { display: none; }
-.admin-mobile { display: none; }
+.btn.admin-mobile { display: none; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: .95rem; cursor: pointer; text-decoration: none; color: var(--text); background: var(--panel-2); transition: transform .08s ease, filter .15s ease; }
 .btn:hover { filter: brightness(1.12); }
