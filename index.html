@@ -132,7 +132,12 @@
           <p class="featured-kicker" id="featuredTitle">Game of the Week</p>
           <h2 id="featuredMatchup">Loading featured game…</h2>
           <p id="featuredNote" class="muted"></p>
-          <a class="btn btn-gold" id="featuredWatch" href="https://www.nfl.com/schedules/" target="_blank" rel="noopener noreferrer">Official Watch Info</a>
+          <p class="featured-live" id="featuredLive" hidden></p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" id="featuredWatch" href="https://www.nfl.com/schedules/" target="_blank" rel="noopener noreferrer">Official Watch Info</a>
+            <button class="btn btn-watch" id="featuredWhereBtn" type="button" hidden>Where to Watch Live</button>
+          </div>
+          <p class="featured-source muted" id="featuredSource" hidden>Auto-updated from the live ESPN scoreboard</p>
         </aside>
       </div>
     </section>
@@ -257,6 +262,7 @@
   <footer class="footer">
     <div class="wrap">
       <p><strong>NFL Games Live Now</strong> (Every NFL Live Games) is a free, independent, open-source fan site. It is not affiliated with or endorsed by the NFL or any broadcaster. Team names and logos belong to their owners.</p>
+      <p id="lastAutoUpdated" class="last-updated" hidden></p>
       <p><a href="https://github.com/dannyreese70/nfl-games-live-now" target="_blank" rel="noopener noreferrer">Open-source on GitHub (MIT License)</a> · <a href="https://www.youtube.com/@NFL" target="_blank" rel="noopener noreferrer">Official NFL YouTube</a> · <a href="https://www.nfl.com/schedules/" target="_blank" rel="noopener noreferrer">Official NFL Schedule</a></p>
     </div>
   </footer>
@@ -318,6 +324,8 @@
         <label>Matchup <input type="text" id="admFeatMatchup" maxlength="120"></label>
         <label>Kickoff / network note <input type="text" id="admFeatNote" maxlength="160"></label>
         <label>Official watch URL (https) <input type="url" id="admFeatUrl" placeholder="https://www.nfl.com/schedules/"></label>
+        <label class="check"><input type="checkbox" id="admFeatAuto" checked> Auto-update from live ESPN scoreboard (uncheck to pin custom)</label>
+        <p class="muted">When auto-update is on, the Game of the Week card follows the live ESPN scoreboard and the daily update. Uncheck it to pin the custom title, matchup, note and link above.</p>
       </fieldset>
 
       <fieldset>

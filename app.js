@@ -127,6 +127,8 @@
     if (over.featuredGame) out.featuredGame = Object.assign({}, out.featuredGame, over.featuredGame);
     if (Array.isArray(over.highlights)) out.highlights = over.highlights;
     if (Array.isArray(over.customLinks)) out.customLinks = over.customLinks;
+    if (typeof over.lastAutoUpdated === "string") out.lastAutoUpdated = over.lastAutoUpdated;
+    if (typeof over.githubRepo === "string") out.githubRepo = over.githubRepo;
     if (validAuth(over.adminAuth)) out.adminAuth = { username: "devon", salt: over.adminAuth.salt, hash: over.adminAuth.hash, updatedAt: over.adminAuth.updatedAt || "" };
     return out;
   }
@@ -140,6 +142,98 @@
         state.config = mergeConfig(state.baseConfig, readOverrides());
         renderConfig();
       });
+  }
+
+  function renderLastAutoUpdated(iso) {
+    var el = $("lastAutoUpdated");
+    var d = iso ? new Date(iso) : null;
+    if (!d || isNaN(d.getTime())) { el.hidden = true; return; }
+    el.textContent = "Highlights & Game of the Week last auto-updated: " + d.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }) + " · scores refresh every 60 seconds";
+    el.hidden = false;
+  }
+
+  /* ---- Game of the Week: live client-side auto-update from ESPN (unless pinned by admin) ---- */
+  var featuredCurrentEvents = null;
+  var PRIME_NET = /nbc|espn|\babc\b|prime|amazon|nfl\s*net|netflix/i;
+
+  function isNightKickoff(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return false;
+    var h = Number(d.toLocaleString("en-US", { hour: "numeric", hour12: false, timeZone: "America/New_York" }));
+    return h >= 19 || h < 2;
+  }
+
+  function chooseFeaturedGame(events) {
+    var list = (events || []).map(function (ev) {
+      var comp = (ev.competitions && ev.competitions[0]) || {};
+      return { ev: ev, comp: comp, st: gameState(ev), nets: broadcastNames(comp), time: Date.parse(ev.date) || 0 };
+    });
+    var live = list.filter(function (g) { return g.st === "in"; }).sort(function (a, b) { return a.time - b.time; });
+    if (live.length) {
+      return live.filter(function (g) { return g.nets.some(function (n) { return PRIME_NET.test(n); }); })[0] || live[0];
+    }
+    var up = list.filter(function (g) { return g.st === "pre"; }).sort(function (a, b) { return a.time - b.time; });
+    if (!up.length) return null;
+    var soonest = up[0].time;
+    var win = up.filter(function (g) { return g.time - soonest <= 6 * 24 * 3600 * 1000; });
+    var prime = win.filter(function (g) { return g.nets.some(function (n) { return PRIME_NET.test(n); }) && isNightKickoff(g.ev.date); });
+    if (prime.length) return prime[0];
+    return win.filter(function (g) { return g.nets.some(function (n) { return PRIME_NET.test(n); }); })[0] || up[0];
+  }
+
+  function featuredIsPinned() {
+    var f = state.config && state.config.featuredGame;
+    return !!(f && f.pinnedByAdmin === true);
+  }
+
+  function officialWatchFor(nets) {
+    var resolved = resolveNetworks(nets);
+    for (var i = 0; i < resolved.length; i++) {
+      if (resolved[i].links && resolved[i].links.length && resolved[i].key !== "other") return resolved[i].links[0][1];
+    }
+    return "https://www.nfl.com/schedules/";
+  }
+
+  function updateFeaturedLive() {
+    var liveEl = $("featuredLive"), whereBtn = $("featuredWhereBtn"), srcEl = $("featuredSource");
+    if (featuredIsPinned() || !featuredCurrentEvents) {
+      if (featuredIsPinned()) {
+        liveEl.hidden = true; whereBtn.hidden = true; srcEl.hidden = true;
+        var f = state.config.featuredGame || {};
+        $("featuredMatchup").textContent = f.matchup || "Check this week's biggest NFL matchup";
+        $("featuredNote").textContent = f.note || "";
+        $("featuredWatch").href = safeHttps(f.watchUrl, "https://www.nfl.com/schedules/");
+      }
+      return;
+    }
+    var g = chooseFeaturedGame(featuredCurrentEvents);
+    if (!g) return;
+    var away = teamInfo(g.comp, "away"), home = teamInfo(g.comp, "home");
+    $("featuredMatchup").textContent = away.name + " at " + home.name;
+    var ota = resolveNetworks(g.nets).some(function (n) { return n.ota; });
+    var note = g.st === "in" ? "Live now" : localKickoff(g.ev.date);
+    if (g.nets.length) note += " · " + g.nets.join(" / ");
+    if (ota) note += " — free over the air in local markets";
+    $("featuredNote").textContent = note;
+    $("featuredWatch").href = officialWatchFor(g.nets);
+    if (g.st === "in") {
+      liveEl.textContent = away.abbr + " " + (away.score || 0) + " – " + home.abbr + " " + (home.score || 0) + " · " + statusText(g.ev);
+      liveEl.classList.add("is-live");
+      liveEl.hidden = false;
+    } else {
+      liveEl.hidden = true;
+    }
+    whereBtn.hidden = false;
+    whereBtn.setAttribute("data-featured-watch", String(g.ev.id));
+    srcEl.hidden = false;
+    state.featuredEventId = String(g.ev.id);
+  }
+
+  function loadFeaturedCurrent() {
+    return getJson(ESPN)
+      .catch(function () { return getJson(ESPN_ALT); })
+      .then(function (data) { featuredCurrentEvents = data.events; updateFeaturedLive(); })
+      .catch(function () { /* keep the saved Game of the Week from site-config.json */ });
   }
 
   function renderConfig() {
@@ -157,6 +251,8 @@
     $("featuredMatchup").textContent = f.matchup || "Check this week's biggest NFL matchup";
     $("featuredNote").textContent = f.note || "";
     $("featuredWatch").href = safeHttps(f.watchUrl, "https://www.nfl.com/schedules/");
+    renderLastAutoUpdated(c.lastAutoUpdated);
+    updateFeaturedLive();
 
     var grid = $("highlightsGrid");
     var hls = (c.highlights || []).filter(function (h) { return h && /^[A-Za-z0-9_-]{11}$/.test(h.id); });
@@ -377,6 +473,17 @@
     return ESPN + "?dates=" + encodeURIComponent(s.year) + "&seasontype=" + encodeURIComponent(s.type) + "&week=" + encodeURIComponent(s.week);
   }
 
+  function getJson(u, ctrl) {
+    var optsFetch = { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" };
+    return fetch(u, optsFetch).then(function (r) {
+      if (!r.ok) throw new Error("ESPN " + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || !Array.isArray(j.events)) throw new Error("ESPN bad data");
+      return j;
+    });
+  }
+
   function loadScoreboard(opts) {
     opts = opts || {};
     if (state.loading) return Promise.resolve();
@@ -390,18 +497,8 @@
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     var to = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
     var url = buildUrl();
-    var optsFetch = { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" };
-    function getJson(u) {
-      return fetch(u, optsFetch).then(function (r) {
-        if (!r.ok) throw new Error("ESPN " + r.status);
-        return r.json();
-      }).then(function (j) {
-        if (!j || !Array.isArray(j.events)) throw new Error("ESPN bad data");
-        return j;
-      });
-    }
-    return getJson(url)
-      .catch(function () { return getJson(url.replace(ESPN, ESPN_ALT)); })
+    return getJson(url, ctrl)
+      .catch(function () { return getJson(url.replace(ESPN, ESPN_ALT), ctrl); })
       .then(function (data) {
         state.events = Array.isArray(data.events) ? data.events : [];
         state.lastUpdated = new Date();
@@ -409,6 +506,8 @@
         if (!state.selection && data.season && data.week) syncSelectorsToCurrent(data);
         renderGames();
         resetCountdown();
+        if (!state.selection) { featuredCurrentEvents = state.events; updateFeaturedLive(); }
+        else loadFeaturedCurrent();
       })
       .catch(function () {
         if (!opts.silent || !state.events.length) showError();
@@ -495,6 +594,13 @@
     if (m.id === "videoModal") $("videoFrame").innerHTML = "";
     if (!document.querySelector(".modal:not([hidden])")) document.body.style.overflow = "";
     if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus();
+  }
+
+  function openFeaturedWatch(id) {
+    var saved = state.events;
+    if (featuredCurrentEvents) state.events = featuredCurrentEvents;
+    openWatch(id);
+    state.events = saved;
   }
 
   function openWatch(id) {
@@ -616,6 +722,7 @@
     $("admFeatMatchup").value = f.matchup || "";
     $("admFeatNote").value = f.note || "";
     $("admFeatUrl").value = f.watchUrl || "";
+    $("admFeatAuto").checked = f.pinnedByAdmin !== true;
     renderAdminHighlights();
     renderAdminLinks();
   }
@@ -668,8 +775,11 @@
       title: $("admFeatTitle").value.trim() || "Game of the Week",
       matchup: $("admFeatMatchup").value.trim(),
       note: $("admFeatNote").value.trim(),
-      watchUrl: url ? safeHttps(url, "") : "https://www.nfl.com/schedules/"
+      watchUrl: url ? safeHttps(url, "") : "https://www.nfl.com/schedules/",
+      pinnedByAdmin: !$("admFeatAuto").checked
     };
+    if (draft.featuredGame.pinnedByAdmin && draft.featuredGame.eventId) delete draft.featuredGame.eventId;
+    if (!draft.featuredGame.pinnedByAdmin && state.baseConfig && state.baseConfig.featuredGame && state.baseConfig.featuredGame.eventId) draft.featuredGame.eventId = state.baseConfig.featuredGame.eventId;
     if (url && !draft.featuredGame.watchUrl) return "Featured Game watch URL must start with https://";
     var hlErr = "";
     Array.prototype.forEach.call($("admHighlights").querySelectorAll("[data-hl]"), function (row) {
@@ -792,12 +902,13 @@
     });
 
     document.addEventListener("click", function (e) {
-      var t = e.target.closest ? e.target.closest("[data-watch],[data-video],[data-close],[data-remove-hl],[data-remove-link]") : null;
+      var t = e.target.closest ? e.target.closest("#featuredWhereBtn,[data-watch],[data-video],[data-close],[data-remove-hl],[data-remove-link]") : null;
       if (!t) {
         if (e.target.classList && e.target.classList.contains("modal")) closeModal(e.target);
         return;
       }
       if (t.hasAttribute("data-watch")) openWatch(t.getAttribute("data-watch"));
+      else if (t.id === "featuredWhereBtn" && state.featuredEventId) openFeaturedWatch(state.featuredEventId);
       else if (t.hasAttribute("data-video")) openVideo(t.getAttribute("data-video"), t.getAttribute("data-title"));
       else if (t.hasAttribute("data-close")) closeModal(t.closest(".modal"));
       else if (t.hasAttribute("data-remove-hl")) { collectDraftSoft(); draft.highlights.splice(parseInt(t.getAttribute("data-remove-hl"), 10), 1); renderAdminHighlights(); }
@@ -884,7 +995,8 @@
       title: $("admFeatTitle").value.trim(),
       matchup: $("admFeatMatchup").value.trim(),
       note: $("admFeatNote").value.trim(),
-      watchUrl: $("admFeatUrl").value.trim()
+      watchUrl: $("admFeatUrl").value.trim(),
+      pinnedByAdmin: !$("admFeatAuto").checked
     };
     Array.prototype.forEach.call($("admHighlights").querySelectorAll("[data-hl]"), function (row) {
       var i = parseInt(row.getAttribute("data-hl"), 10);
@@ -902,6 +1014,7 @@
     bind();
     loadConfig();
     loadScoreboard();
+    loadFeaturedCurrent();
     startTicker();
   }
 

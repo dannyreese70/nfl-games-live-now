@@ -5,31 +5,13 @@
   },
   "featuredGame": {
     "title": "Game of the Week",
-    "matchup": "San Francisco 49ers at Kansas City Chiefs",
-    "note": "Sunday, December 27 · 4:25 PM ET · CBS — free over the air in local markets",
-    "watchUrl": "https://www.cbssports.com/nfl/"
+    "matchup": "Washington Commanders at Minnesota Vikings",
+    "note": "Saturday, December 26 · 8:00 PM ET · NFL Net",
+    "watchUrl": "https://www.nfl.com/network/watch/",
+    "eventId": "401873147",
+    "pinnedByAdmin": false
   },
   "highlights": [
-    {
-      "id": "4S-OBlE3pSU",
-      "title": "Los Angeles Rams vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 16 Christmas Day",
-      "tag": "Week 16 Highlights"
-    },
-    {
-      "id": "IcZ1Tio8kAU",
-      "title": "Best Plays From Christmas Eve & Christmas Day! 2026 NFL Season Week 16",
-      "tag": "Week 16 Best Plays"
-    },
-    {
-      "id": "8VS4VEKWs3Y",
-      "title": "Jaxon Smith-Njigba's best plays from 122-yard, 1-TD game on Christmas Day | Week 16",
-      "tag": "Player Highlights"
-    },
-    {
-      "id": "TZLSpczrq8o",
-      "title": "Can The Rams Keep Their Playoff Hopes ALIVE?! Rams vs Seahawks Week 16 CRAZY Ending",
-      "tag": "Week 16"
-    },
     {
       "id": "NthGxAopqLw",
       "title": "AFC WEST SHOWDOWN! Denver Broncos vs. Las Vegas Raiders FULL GAME | NFL 2026 Season Week 15",
@@ -39,6 +21,26 @@
       "id": "eywMQ1brW2w",
       "title": "Full Sunday Week 16 Game Previews | 2026 Season",
       "tag": "Week 16 Previews"
+    },
+    {
+      "id": "NQbjuI1Nf_o",
+      "title": "\"The Iceman Cometh\" (Packers vs. Bears Week 16 2025) | Throwback Game of the Week",
+      "tag": "Throwback"
+    },
+    {
+      "id": "4S-OBlE3pSU",
+      "title": "Los Angeles Rams vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 16 Christmas Day",
+      "tag": "Week 16 Highlights"
+    },
+    {
+      "id": "TZLSpczrq8o",
+      "title": "Can The Rams Keep Their Playoff Hopes ALIVE?! Rams vs Seahawks Week 16 CRAZY Ending",
+      "tag": "Week 16"
+    },
+    {
+      "id": "8VS4VEKWs3Y",
+      "title": "Jaxon Smith-Njigba's best plays from 122-yard, 1-TD game on Christmas Day | Week 16",
+      "tag": "Week 16 Best Plays"
     }
   ],
   "customLinks": [
@@ -58,5 +60,6 @@
     "salt": "a52662c88117e66611d728b5b5af14fb",
     "hash": "0045022b7a8008cf3de2f9ce60b80e897f836e5188c47ad0144dc12aaf25d934"
   },
-  "githubRepo": "dannyreese70/nfl-games-live-now"
+  "githubRepo": "dannyreese70/nfl-games-live-now",
+  "lastAutoUpdated": "2026-12-26T20:33:50Z"
 }

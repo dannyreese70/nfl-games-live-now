@@ -22,10 +22,35 @@ This project never hosts, embeds, or links to unauthorized or pirated streams. E
 - The admin sign-in stores only a salt and a SHA-256 hash. It gates the panel in the browser only; it is not server-side security.
 
 ## Files
-`index.html`, `styles.css`, `app.js`, `site-config.json`, `favicon.svg`, `sitemap.xml`, `robots.txt`, `llms.txt`.
+`index.html`, `styles.css`, `app.js`, `site-config.json`, `favicon.svg`, `sitemap.xml`, `robots.txt`, `llms.txt`, `scripts/update-site-config.mjs`, `.github/workflows/daily-auto-update.yml`.
 
 ## License
 [MIT](LICENSE)
+
+## Free daily auto-update (GitHub Actions)
+
+The site keeps itself fresh at $0:
+
+- **In the browser:** live scores, the NFL scoreboard, and the Game of the Week card refresh from ESPN's public scoreboard every 60 seconds.
+- **Once a day:** the workflow [`.github/workflows/daily-auto-update.yml`](.github/workflows/daily-auto-update.yml) runs at 13:00 UTC (7:00 AM Central Standard Time, 8:00 AM Central Daylight Time). You can also start it by hand from the **Actions** tab with **Daily Auto-Update → Run workflow**.
+- It runs [`scripts/update-site-config.mjs`](scripts/update-site-config.mjs), which uses only built-in Node.js features (no packages to install). It:
+  1. Pulls the latest 6 official NFL YouTube highlights/recaps from the official NFL YouTube RSS feed, preferring regular highlight and game videos over Shorts.
+  2. Picks the Game of the Week from ESPN's public NFL scoreboard: a live game first, then the next prime-time or national game, then the next scheduled game.
+  3. Writes `highlights`, `featuredGame` and `lastAutoUpdated` to `site-config.json`, and commits to `main` only when something changed.
+- It **never** changes the admin password salt/hash (`adminAuth`), the announcement banner, custom links, or a Game of the Week that the admin pinned.
+- If the YouTube feed or ESPN is unreachable, it keeps the existing content.
+- The page footer shows when the highlights and Game of the Week were last auto-updated, in the visitor's local time.
+
+### Game of the Week: automatic or pinned
+In **Admin Panel → Featured Game of the Week**, the checkbox **"Auto-update from live ESPN scoreboard (uncheck to pin custom)"** is on by default. Uncheck it to pin your own Game of the Week; the daily update and the live card will then leave it alone. Check it again to go back to automatic.
+
+### If you fork or transfer this repo
+The workflow asks for `permissions: contents: write`, so it can commit in the new repository too. After a fork or transfer:
+1. Open the **Actions** tab and click **I understand my workflows, go ahead and enable them** (GitHub turns scheduled workflows off in forks until you do this).
+2. Make sure **Settings → Actions → General → Workflow permissions** allows **Read and write permissions**.
+3. Optionally run **Daily Auto-Update** once by hand to confirm it works.
+
+GitHub may pause scheduled workflows in a public repo after 60 days without repository activity. If that happens, re-enable the workflow in the Actions tab.
 
 ## Devon owns this site
 

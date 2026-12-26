@@ -189,3 +189,8 @@ legend { color: var(--gold); font-weight: 800; padding: 0 6px; }
   .live-dot.on { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+.featured-live { font-size: 1.15rem; font-weight: 800; color: #dcfce7; margin: 4px 0; }
+.featured-live.is-live { color: var(--turf); }
+.featured-source { font-size: .8rem; margin: 8px 0 0; }
+.last-updated { font-size: .85rem; }
