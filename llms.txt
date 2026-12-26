@@ -1,0 +1,28 @@
+# NFL Games Live Now
+
+> NFL Games Live Now (also known as Every NFL Live Games) is a free, open-source fan site to see NFL games live now and NFL games on right now, with live NFL scores, the NFL scoreboard today, NFL past scores week by week, free official NFL highlights and recaps, and official legal answers to "where to watch NFL games live" and "what channel is the NFL game on". No signup required.
+
+Live site: https://dannyreese70.github.io/nfl-games-live-now/
+Source code (MIT): https://github.com/dannyreese70/nfl-games-live-now
+
+## What the site offers
+- NFL games live now: the Live Now filter shows NFL games on right now with live NFL scores, quarter and game clock, team records, venue, and broadcast network, refreshed automatically every 60 seconds from ESPN's public NFL scoreboard data.
+- NFL scoreboard today: every game on today's and this week's schedule, with upcoming and final games.
+- NFL past scores: choose a season, season type (preseason, regular season, postseason) and week, from Week 1 to the Super Bowl.
+- Watch NFL highlights free: official videos from the NFL YouTube channel (https://www.youtube.com/@NFL), playable on the site.
+- Where to watch NFL games live: each game's official broadcast network answers "what channel is the NFL game on", with a free over-the-air local TV note for CBS, FOX, NBC and ABC games, and links to official watch pages.
+
+## Official places to watch
+- CBS Sports NFL: https://www.cbssports.com/nfl/
+- Paramount+ NFL on CBS: https://www.paramountplus.com/shows/nfl-on-cbs/
+- FOX Sports NFL: https://www.foxsports.com/nfl
+- NBC Sports NFL: https://www.nbcsports.com/nfl
+- Peacock NFL: https://www.peacocktv.com/sports/nfl
+- ESPN NFL: https://www.espn.com/nfl/
+- Prime Video Sports: https://www.amazon.com/gp/video/sports
+- NFL Network: https://www.nfl.com/network/watch/
+- NFL+: https://www.nfl.com/plus/
+
+## Notes
+- NFL Games Live Now does not host, embed, or link to unauthorized streams. All viewing links are official and legal.
+- Independent fan site; not affiliated with or endorsed by the NFL or any broadcaster.
