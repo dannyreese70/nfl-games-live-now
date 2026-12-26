@@ -173,7 +173,7 @@ legend { color: var(--gold); font-weight: 800; padding: 0 6px; }
   .add-row, .edit-row { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .admin-mobile { display: inline-flex; margin-left: auto; padding: 7px 10px; font-size: .85rem; }
+  .btn.admin-mobile { display: inline-flex; margin-left: auto; padding: 7px 10px; font-size: .85rem; }
   .nav-toggle { display: inline-flex; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-weight: 700; }
   .main-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #08101d; border-bottom: 1px solid var(--line); padding: 10px 16px 14px; flex-direction: column; align-items: stretch; }
   .main-nav.open { display: flex; }
