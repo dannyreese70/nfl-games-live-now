@@ -5,42 +5,42 @@
   },
   "featuredGame": {
     "title": "Game of the Week",
-    "matchup": "Washington Commanders at Minnesota Vikings",
-    "note": "Saturday, December 26 · 8:00 PM ET · NFL Net",
-    "watchUrl": "https://www.nfl.com/network/watch/",
-    "eventId": "401873147",
+    "matchup": "Tampa Bay Buccaneers at Atlanta Falcons",
+    "note": "Live now · 3:38 - 1st · CBS — free over the air in local markets",
+    "watchUrl": "https://www.cbssports.com/nfl/",
+    "eventId": "401873146",
     "pinnedByAdmin": false
   },
   "highlights": [
     {
-      "id": "NthGxAopqLw",
-      "title": "AFC WEST SHOWDOWN! Denver Broncos vs. Las Vegas Raiders FULL GAME | NFL 2026 Season Week 15",
-      "tag": "Week 15 Full Game"
-    },
-    {
-      "id": "eywMQ1brW2w",
-      "title": "Full Sunday Week 16 Game Previews | 2026 Season",
-      "tag": "Week 16 Previews"
-    },
-    {
-      "id": "NQbjuI1Nf_o",
-      "title": "\"The Iceman Cometh\" (Packers vs. Bears Week 16 2025) | Throwback Game of the Week",
-      "tag": "Throwback"
-    },
-    {
-      "id": "4S-OBlE3pSU",
-      "title": "Los Angeles Rams vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 16 Christmas Day",
+      "id": "Und6KgNjUcM",
+      "title": "Washington Commanders vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 16",
       "tag": "Week 16 Highlights"
     },
     {
-      "id": "TZLSpczrq8o",
-      "title": "Can The Rams Keep Their Playoff Hopes ALIVE?! Rams vs Seahawks Week 16 CRAZY Ending",
+      "id": "DTO2y7GfoHY",
+      "title": "THIS GAME COULD CHANGE EVERYTHING IN THE NFC! Commanders Vs Vikings Week 16 Ending",
       "tag": "Week 16"
     },
     {
-      "id": "8VS4VEKWs3Y",
-      "title": "Jaxon Smith-Njigba's best plays from 122-yard, 1-TD game on Christmas Day | Week 16",
-      "tag": "Week 16 Best Plays"
+      "id": "mv9yBisDPHY",
+      "title": "pregame jammin’",
+      "tag": "Official NFL"
+    },
+    {
+      "id": "NVGsdNF4nrs",
+      "title": "Ja'Marr Chase knew Samaje Perine was going to have a big game 😅",
+      "tag": "Official NFL"
+    },
+    {
+      "id": "NLyWGTL4LqE",
+      "title": "Michael Jackson picks off Will Howard",
+      "tag": "Official NFL"
+    },
+    {
+      "id": "xjwgtxPzIX0",
+      "title": "Williams outruns everyone for a Commanders' TD!",
+      "tag": "Official NFL"
     }
   ],
   "customLinks": [
@@ -61,5 +61,5 @@
     "hash": "0045022b7a8008cf3de2f9ce60b80e897f836e5188c47ad0144dc12aaf25d934"
   },
   "githubRepo": "dannyreese70/nfl-games-live-now",
-  "lastAutoUpdated": "2026-12-26T20:33:50Z"
+  "lastAutoUpdated": "2026-12-27T18:24:00Z"
 }
