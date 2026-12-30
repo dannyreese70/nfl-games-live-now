@@ -5,42 +5,42 @@
   },
   "featuredGame": {
     "title": "Game of the Week",
-    "matchup": "New York Giants at Detroit Lions",
-    "note": "Monday, December 28 · 8:15 PM ET · ESPN / ABC — free over the air in local markets",
-    "watchUrl": "https://www.espn.com/nfl/",
-    "eventId": "401873155",
+    "matchup": "Baltimore Ravens at Cincinnati Bengals",
+    "note": "Thursday, December 31 · 8:15 PM ET · Prime Video",
+    "watchUrl": "https://www.amazon.com/gp/video/sports",
+    "eventId": "401873156",
     "pinnedByAdmin": false
   },
   "highlights": [
     {
-      "id": "2wKxYng_tjA",
-      "title": "THIS FEELS LIKE A PLAYOFF GAME! Giants vs Lions Week 16 Wild  Ending",
+      "id": "J-m-2Mg14aE",
+      "title": "Week 16 Mic'd Up! \"This is your show\" | Game Day All Access",
       "tag": "Week 16"
     },
     {
-      "id": "rx1GOtYjOzI",
-      "title": "New York Giants vs Detroit Lions Game Highlights | 2026 NFL Season Week 16",
-      "tag": "Week 16 Highlights"
+      "id": "GWCpW2oaWpM",
+      "title": "Buffalo Bills vs Miami Dolphins | 2026 Week 17 Game Preview",
+      "tag": "Week 17 Previews"
     },
     {
-      "id": "HTYEDki1He0",
-      "title": "Can I Push a Sled Faster Than a 300-Pound NFL Lineman? | NFL R2EZ powered by Verizon",
-      "tag": "Official NFL"
+      "id": "LrT61dFAsKg",
+      "title": "New Orleans Saints vs Atlanta Falcons | 2026 Week 17 Game Preview",
+      "tag": "Week 17 Previews"
     },
     {
-      "id": "H0PRpH7ApPc",
-      "title": "2026 Walter Payton NFL Man of the Year",
-      "tag": "Official NFL"
+      "id": "OOJrPl2wbjY",
+      "title": "Philadelphia Eagles vs San Francisco 49ers | 2026 Week 17 Game Preview",
+      "tag": "Week 17 Previews"
     },
     {
-      "id": "YbcbPxSO3p0",
-      "title": "Top 15 Plays of Week 16! | 2026 NFL Season",
-      "tag": "Week 16"
+      "id": "i9VTnzOlpfU",
+      "title": "Denver Broncos vs New England Patriots | 2026 Week 17 Game Preview",
+      "tag": "Week 17 Previews"
     },
     {
-      "id": "Sxyhk106YIA",
-      "title": "Every Team's Best Play of Week 16 | 2026 NFL Season",
-      "tag": "Week 16"
+      "id": "sdxGiwPegsY",
+      "title": "Indianapolis Colts vs Cleveland Browns | 2026 Week 17 Game Preview",
+      "tag": "Week 17 Previews"
     }
   ],
   "customLinks": [
@@ -61,5 +61,5 @@
     "hash": "0045022b7a8008cf3de2f9ce60b80e897f836e5188c47ad0144dc12aaf25d934"
   },
   "githubRepo": "dannyreese70/nfl-games-live-now",
-  "lastAutoUpdated": "2026-12-29T20:40:27Z"
+  "lastAutoUpdated": "2026-12-30T23:30:46Z"
 }
