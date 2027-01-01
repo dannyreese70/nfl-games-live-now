@@ -5,42 +5,42 @@
   },
   "featuredGame": {
     "title": "Game of the Week",
-    "matchup": "Baltimore Ravens at Cincinnati Bengals",
-    "note": "Thursday, December 31 · 8:15 PM ET · Prime Video",
-    "watchUrl": "https://www.amazon.com/gp/video/sports",
-    "eventId": "401873156",
+    "matchup": "Denver Broncos at New England Patriots",
+    "note": "Sunday, January 3 · 8:20 PM ET · NBC — free over the air in local markets",
+    "watchUrl": "https://www.nbcsports.com/nfl",
+    "eventId": "401873157",
     "pinnedByAdmin": false
   },
   "highlights": [
     {
-      "id": "J-m-2Mg14aE",
-      "title": "Week 16 Mic'd Up! \"This is your show\" | Game Day All Access",
-      "tag": "Week 16"
+      "id": "FpGkFSltLIA",
+      "title": "Cam vs. the Legion of Boom (Panthers vs. Seahawks 2014 NFC Divisional) | Throwback Game of the Week",
+      "tag": "Throwback"
     },
     {
-      "id": "GWCpW2oaWpM",
-      "title": "Buffalo Bills vs Miami Dolphins | 2026 Week 17 Game Preview",
-      "tag": "Week 17 Previews"
+      "id": "gHRX_kkJCtE",
+      "title": "Baltimore Ravens vs Cincinnati Bengals Game Highlights | 2026 NFL Season Week 17",
+      "tag": "Week 17 Highlights"
     },
     {
-      "id": "LrT61dFAsKg",
-      "title": "New Orleans Saints vs Atlanta Falcons | 2026 Week 17 Game Preview",
-      "tag": "Week 17 Previews"
+      "id": "nC2QqCQmr7w",
+      "title": "what a way to end the game 🙌",
+      "tag": "Official NFL"
     },
     {
-      "id": "OOJrPl2wbjY",
-      "title": "Philadelphia Eagles vs San Francisco 49ers | 2026 Week 17 Game Preview",
-      "tag": "Week 17 Previews"
+      "id": "xXAXhiwsmp8",
+      "title": "Top Plays of December | 2026 NFL Season",
+      "tag": "Official NFL"
     },
     {
-      "id": "i9VTnzOlpfU",
-      "title": "Denver Broncos vs New England Patriots | 2026 Week 17 Game Preview",
-      "tag": "Week 17 Previews"
+      "id": "fNe2U8xxvJ8",
+      "title": "Every Touchdown of December | 2026 NFL Season",
+      "tag": "Official NFL"
     },
     {
-      "id": "sdxGiwPegsY",
-      "title": "Indianapolis Colts vs Cleveland Browns | 2026 Week 17 Game Preview",
-      "tag": "Week 17 Previews"
+      "id": "a7xxxlmgYTo",
+      "title": "Joe Burrow Every Throw & Run | Week 17",
+      "tag": "Week 17"
     }
   ],
   "customLinks": [
@@ -61,5 +61,5 @@
     "hash": "0045022b7a8008cf3de2f9ce60b80e897f836e5188c47ad0144dc12aaf25d934"
   },
   "githubRepo": "dannyreese70/nfl-games-live-now",
-  "lastAutoUpdated": "2026-12-30T23:30:46Z"
+  "lastAutoUpdated": "2027-01-01T20:43:17Z"
 }
